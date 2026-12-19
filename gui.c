@@ -24,5 +24,8 @@ void gui_init_edit(char *text, int *index) {
     } else if (IsKeyPressed(KEY_ENTER)) {
         text[*index] = '\n';
         (*index)++;
-    }
+    } else if (IsKeyPressed(KEY_LEFT))
+        (*index)--;
+    else if (IsKeyPressed(KEY_RIGHT))
+        (*index)++;
 }
