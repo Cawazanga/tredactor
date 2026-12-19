@@ -12,7 +12,6 @@ void gui_init_edit(char *text, int *index) {
     int p;
     DrawText(text, 50, 50, 20, BLUE);
     if (p = GetCharPressed()) {
-        putchar(p);
         text[*index] = p;
         text[(*index)+1] = '\0';
         (*index)++;
