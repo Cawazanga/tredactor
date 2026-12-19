@@ -8,10 +8,10 @@ void update_map(char *msgbuf);
 void write_to_map(const char *msg, char *msgbuf);
 int gui_init_map(int width, int height);
 void gui_init_edit(char *text, int *index, bool hm, char *msgbuf);
-void write_map(char *msgbuf);
+void write_map(char *msgbuf, Font font);
 
-void write_map(char *msgbuf) {
-    DrawText(msgbuf, 10, 3, 16, YELLOW);
+void write_map(char *msgbuf, Font font) {
+    DrawTextEx(font, msgbuf, (Vector2){10, 2}, 20, 4, YELLOW);
 }
 
 void update_map(char *msgbuf) {

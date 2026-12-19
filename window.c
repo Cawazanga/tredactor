@@ -8,7 +8,8 @@
 int main(void) {
     InitWindow(800, 600, "Tredactor");
     SetTargetFPS(60);
-
+    
+    Font font = LoadFont("font.ttf");
     unsigned int index = 0;
     char text[1024] = {0};
     char msgbuf[128] = {0};
@@ -18,7 +19,7 @@ int main(void) {
         BeginDrawing();
             ClearBackground(BLACK);
             gui_init_map(800, 600);
-            write_map(msgbuf);
+            write_map(msgbuf, font);
             gui_init_edit(text, &index, first_ed, msgbuf);
             if (!first_ed)
                 write_to_map("Welcome to Tredactor editor!", msgbuf);
