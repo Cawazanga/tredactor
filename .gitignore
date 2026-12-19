@@ -58,3 +58,7 @@ dkms.conf
 
 main
 treadctor
+
+# macOS
+
+.DS_Store
