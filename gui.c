@@ -7,7 +7,7 @@
 void update_map(char *msgbuf);
 void write_to_map(const char *msg, char *msgbuf);
 int gui_init_map(int width, int height);
-void gui_init_edit(char *text, int *index);
+void gui_init_edit(char *text, int *index, bool hm, char *msgbuf);
 void write_map(char *msgbuf);
 
 void write_map(char *msgbuf) {
@@ -28,7 +28,7 @@ int gui_init_map(int width, int height) {
     return 0;
 }
 
-void gui_init_edit(char *text, int *index) {
+void gui_init_edit(char *text, int *index, bool hm, char *msgbuf) {
     int p;
     DrawText(text, 50, 50, 20, RAYWHITE);
     if ((p = GetCharPressed())) {
@@ -43,8 +43,20 @@ void gui_init_edit(char *text, int *index) {
     } else if (IsKeyPressed(KEY_ENTER)) {
         text[*index] = '\n';
         (*index)++;
-    } else if (IsKeyPressed(KEY_LEFT))
+    } else if (IsKeyPressed(KEY_LEFT)) {
+        if (hm) {
+            char ex_str[128] = {0};
+            snprintf(ex_str, 128, "Exchange cursor on %d", *index);
+            write_to_map(ex_str, msgbuf);
+        }
         (*index)--;
-    else if (IsKeyPressed(KEY_RIGHT))
+    }
+    else if (IsKeyPressed(KEY_RIGHT)) {
+        if (hm) {
+            char ex_str[128] = {0};
+            snprintf(ex_str, 128, "Exchange cursor on %d", *index);
+            write_to_map(ex_str, msgbuf);
+        }
         (*index)++;
+    }
 }

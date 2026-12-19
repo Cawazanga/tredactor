@@ -19,12 +19,12 @@ int main(void) {
             ClearBackground(BLACK);
             gui_init_map(800, 600);
             write_map(msgbuf);
-            gui_init_edit(text, &index);
+            gui_init_edit(text, &index, first_ed, msgbuf);
             if (!first_ed)
                 write_to_map("Welcome to Tredactor editor!", msgbuf);
             if (IsKeyPressed(KEY_TAB)) {
                 first_ed = true;
-                write_to_map("Test Keybind is work!", msgbuf);
+                write_to_map("Help Mode Enabled!", msgbuf);
             }
         EndDrawing();
     }
