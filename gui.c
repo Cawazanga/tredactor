@@ -11,7 +11,7 @@ void gui_init_edit(char *text, int *index, bool hm, char *msgbuf);
 void write_map(char *msgbuf, Font font);
 
 void write_map(char *msgbuf, Font font) {
-    DrawTextEx(font, msgbuf, (Vector2){10, 2}, 20, 4, YELLOW);
+    DrawTextEx(font, msgbuf, (Vector2){10, 2}, 18, 4, YELLOW);
 }
 
 void update_map(char *msgbuf) {
