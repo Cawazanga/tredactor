@@ -1,4 +1,6 @@
 #include "file.h"
+#include "command.h"
+
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>
@@ -8,7 +10,7 @@
 void update_map(char *msgbuf);
 void write_to_map(const char *msg, char *msgbuf);
 int gui_init_map(int width, int height);
-void gui_init_edit(char *text, unsigned int *index, bool hm, char *msgbuf, const char *namefile);
+void gui_init_edit(char *text, unsigned int *index, bool hm, bool *cm, char *msgbuf, const char *namefile);
 void write_map(char *msgbuf, Font font);
 
 void write_map(char *msgbuf, Font font) {
@@ -29,9 +31,12 @@ int gui_init_map(int width, int height) {
     return 0;
 }
 
-void gui_init_edit(char *text, unsigned int *index, bool hm, char *msgbuf, const char *namefile) {
+void gui_init_edit(char *text, unsigned int *index, bool hm, bool *cm, char *msgbuf, const char *namefile) {
     int p;
     DrawText(text, 50, 50, 20, RAYWHITE);
+    
+    if (IsKeyPressed(KEY_RIGHT_SHIFT)) *cm = true;
+    
     if ((p = GetCharPressed())) {
         text[*index] = p;
         text[(*index)+1] = '\0';
@@ -67,5 +72,5 @@ void gui_init_edit(char *text, unsigned int *index, bool hm, char *msgbuf, const
         write_to_map(ex_str, msgbuf);
         write_file(namefile, text);
     }
-
+    
 }
