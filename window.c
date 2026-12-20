@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <raylib.h>
@@ -10,12 +11,21 @@ int main(void) {
 
     unsigned int index = 0;
     char text[1024] = {0};
-    
+    char msgbuf[128] = {0};
+    bool first_ed = false;
+
     while (!WindowShouldClose()) {
         BeginDrawing();
             ClearBackground(BLACK);
             gui_init_map(800, 600);
-            gui_init_edit(text, &index);    
+            write_map(msgbuf);
+            gui_init_edit(text, &index);
+            if (!first_ed)
+                write_to_map("Welcome to Tredactor editor!", msgbuf);
+            if (IsKeyPressed(KEY_TAB)) {
+                first_ed = true;
+                write_to_map("Test Keybind is work!", msgbuf);
+            }
         EndDrawing();
     }
     return 0;
