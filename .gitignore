@@ -58,6 +58,7 @@ dkms.conf
 
 main
 treadctor
+testmain.c
 
 # macOS
 
