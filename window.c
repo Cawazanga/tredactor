@@ -9,7 +9,7 @@ int main(void) {
     InitWindow(800, 600, "Tredactor");
     SetTargetFPS(60);
     
-    Font font = LoadFont("font.ttf");
+    Font font = LoadFont("res/font.ttf");
     unsigned int index = 0;
     char text[1024] = {0};
     char msgbuf[128] = {0};
