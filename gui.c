@@ -7,7 +7,7 @@
 void update_map(char *msgbuf);
 void write_to_map(const char *msg, char *msgbuf);
 int gui_init_map(int width, int height);
-void gui_init_edit(char *text, int *index, bool hm, char *msgbuf);
+void gui_init_edit(char *text, unsigned int *index, bool hm, char *msgbuf);
 void write_map(char *msgbuf, Font font);
 
 void write_map(char *msgbuf, Font font) {
@@ -15,7 +15,7 @@ void write_map(char *msgbuf, Font font) {
 }
 
 void update_map(char *msgbuf) {
-    memset(msgbuf, 0, sizeof(msgbuf));
+    memset(msgbuf, 0, sizeof(msgbuf[0]));
 }
 
 void write_to_map(const char *msg, char *msgbuf) {
@@ -24,11 +24,11 @@ void write_to_map(const char *msg, char *msgbuf) {
 }
 
 int gui_init_map(int width, int height) {
-    DrawRectangle(0, 0, width, 20, BROWN);
+    DrawRectangle(0, 0, width, height - (height - 20), BROWN);
     return 0;
 }
 
-void gui_init_edit(char *text, int *index, bool hm, char *msgbuf) {
+void gui_init_edit(char *text, unsigned int *index, bool hm, char *msgbuf) {
     int p;
     DrawText(text, 50, 50, 20, RAYWHITE);
     if ((p = GetCharPressed())) {
