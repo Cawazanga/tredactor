@@ -14,18 +14,24 @@ int main(void) {
     char text[1024] = {0};
     char msgbuf[128] = {0};
     bool first_ed = false;
-
+    bool help_mode = false;
     while (!WindowShouldClose()) {
         BeginDrawing();
             ClearBackground(BLACK);
             gui_init_map(800, 600);
             write_map(msgbuf, font);
-            gui_init_edit(text, &index, first_ed, msgbuf);
+            gui_init_edit(text, &index, help_mode, msgbuf);
             if (!first_ed)
                 write_to_map("Welcome to Tredactor editor!", msgbuf);
             if (IsKeyPressed(KEY_TAB)) {
                 first_ed = true;
-                write_to_map("Help Mode Enabled!", msgbuf);
+                if (help_mode) {
+                    help_mode = false;
+                    write_to_map("Help Mode Disabled!", msgbuf);
+                } else if (!help_mode) {
+                    help_mode = true;
+                    write_to_map("Help Mode Enabled!", msgbuf);
+                }
             }
         EndDrawing();
     }
