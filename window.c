@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <raylib.h>
+#include <string.h>
 
 #include "gui.h"
 #include "file.h"
@@ -11,8 +12,6 @@
 int main(int argc, const char **argv) {
     InitWindow(800, 600, "Tredactor");
     SetTargetFPS(60);
-    
-    const char *namefile = argv[1]; 
     Font font = LoadFont("res/font.ttf");
     unsigned int index = 0;
     unsigned int inindex = 0;
@@ -21,14 +20,25 @@ int main(int argc, const char **argv) {
     bool first_ed = false;
     bool help_mode = false;
     bool cmd_mode = false;
+    bool ef = true;
+    char namefile[64];
 
-    read_file(namefile, text);
+
+    if (argv[1] == NULL) ef = false;
+
+    if (ef) {
+        printf("arg :: %s", argv[1]);
+        strcpy(namefile, argv[1]);
+        read_file(namefile, text);
+    }
+
+    strcpy(namefile, "");
     while (!WindowShouldClose()) {
         BeginDrawing();
             ClearBackground(BG_COLOR);
             gui_init_map(800, 600);
             write_map(msgbuf, font);
-            gui_init_edit(text, &index, help_mode, &cmd_mode, msgbuf, namefile);
+            gui_init_edit(text, &index, help_mode, &cmd_mode, msgbuf, namefile, ef);
             if (!first_ed)
                 write_to_map("Welcome to Tredactor editor!", msgbuf);
             if (IsKeyPressed(KEY_TAB)) {

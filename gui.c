@@ -11,7 +11,7 @@
 void update_map(char *msgbuf);
 void write_to_map(const char *msg, char *msgbuf);
 int gui_init_map(int width, int height);
-void gui_init_edit(char *text, unsigned int *index, bool hm, bool *cm, char *msgbuf, const char *namefile);
+void gui_init_edit(char *text, unsigned int *index, bool hm, bool *cm, char *msgbuf, const char *namefile, bool ef);
 void write_map(char *msgbuf, Font font);
 
 void write_map(char *msgbuf, Font font) {
@@ -32,7 +32,7 @@ int gui_init_map(int width, int height) {
     return 0;
 }
 
-void gui_init_edit(char *text, unsigned int *index, bool hm, bool *cm, char *msgbuf, const char *namefile) {
+void gui_init_edit(char *text, unsigned int *index, bool hm, bool *cm, char *msgbuf, const char *namefile, bool ef) {
     int p;
     DrawText(text, 50, 50, 20, EDITOR_TEXT_COLOR);
     
@@ -67,7 +67,7 @@ void gui_init_edit(char *text, unsigned int *index, bool hm, bool *cm, char *msg
         (*index)++;
     }
 
-    else if (IsKeyPressed(KEY_LEFT_CONTROL)){
+    else if (IsKeyPressed(KEY_LEFT_CONTROL) && ef){
         char ex_str[128] = {0};
         snprintf(ex_str, 128, "Saved to file %s", namefile);
         write_to_map(ex_str, msgbuf);
