@@ -59,6 +59,8 @@ dkms.conf
 main
 treadctor
 testmain.c
+app
+app.dSYM
 
 # macOS
 
