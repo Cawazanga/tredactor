@@ -1,5 +1,6 @@
 #include "file.h"
 #include "command.h"
+#include "config.h"
 
 #include <stdio.h>
 #include <stdbool.h>
@@ -27,13 +28,13 @@ void write_to_map(const char *msg, char *msgbuf) {
 }
 
 int gui_init_map(int width, int height) {
-    DrawRectangle(0, 0, width, height - (height - 20), BROWN);
+    DrawRectangle(0, 0, width, height - (height - 20), UP_LINE_COLOR);
     return 0;
 }
 
 void gui_init_edit(char *text, unsigned int *index, bool hm, bool *cm, char *msgbuf, const char *namefile) {
     int p;
-    DrawText(text, 50, 50, 20, RAYWHITE);
+    DrawText(text, 50, 50, 20, EDITOR_TEXT_COLOR);
     
     if (IsKeyPressed(KEY_RIGHT_SHIFT)) *cm = true;
     

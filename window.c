@@ -6,6 +6,7 @@
 #include "gui.h"
 #include "file.h"
 #include "command.h"
+#include "config.h"
 
 int main(int argc, const char **argv) {
     InitWindow(800, 600, "Tredactor");
@@ -24,13 +25,10 @@ int main(int argc, const char **argv) {
     read_file(namefile, text);
     while (!WindowShouldClose()) {
         BeginDrawing();
-            ClearBackground(BLACK);
+            ClearBackground(BG_COLOR);
             gui_init_map(800, 600);
             write_map(msgbuf, font);
-            if (cmd_mode)
-                input_command(msgbuf, &inindex, &cmd_mode);
-            if (!cmd_mode)
-                gui_init_edit(text, &index, help_mode, &cmd_mode, msgbuf, namefile);
+            gui_init_edit(text, &index, help_mode, &cmd_mode, msgbuf, namefile);
             if (!first_ed)
                 write_to_map("Welcome to Tredactor editor!", msgbuf);
             if (IsKeyPressed(KEY_TAB)) {
